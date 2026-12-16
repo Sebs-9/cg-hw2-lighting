@@ -1,0 +1,54 @@
+Renderer: Intel(R) Iris(R) Xe Graphics
+OpenGL: 4.6.0 - Build 32.0.101.7088
+Framebuffer samples: 4
+L0 vertices=89 triangles=120 indexed_bytes=4288 expanded_bytes=11520
+L1 vertices=323 triangles=528 indexed_bytes=16672 expanded_bytes=50688
+L2 vertices=1223 triangles=2208 indexed_bytes=65632 expanded_bytes=211968
+L3 vertices=4751 triangles=9024 indexed_bytes=260320 expanded_bytes=866304
+L4 vertices=18719 triangles=36480 indexed_bytes=1036768 expanded_bytes=3502080
+Equivalent L0 shading=Gouraud texture=0 path=expanded mean_abs_rgb=0 max_channel=0
+Equivalent L0 shading=Gouraud texture=0 path=immediate mean_abs_rgb=0 max_channel=0
+Equivalent L0 shading=Gouraud texture=1 path=expanded mean_abs_rgb=0 max_channel=0
+Equivalent L0 shading=Gouraud texture=1 path=immediate mean_abs_rgb=0 max_channel=0
+Equivalent L0 shading=Phong texture=0 path=expanded mean_abs_rgb=0 max_channel=0
+Equivalent L0 shading=Phong texture=0 path=immediate mean_abs_rgb=0 max_channel=0
+Equivalent L0 shading=Phong texture=1 path=expanded mean_abs_rgb=0 max_channel=0
+Equivalent L0 shading=Phong texture=1 path=immediate mean_abs_rgb=0 max_channel=0
+Equivalent L1 shading=Gouraud texture=0 path=expanded mean_abs_rgb=0 max_channel=0
+Equivalent L1 shading=Gouraud texture=0 path=immediate mean_abs_rgb=0 max_channel=0
+Equivalent L1 shading=Gouraud texture=1 path=expanded mean_abs_rgb=0 max_channel=0
+Equivalent L1 shading=Gouraud texture=1 path=immediate mean_abs_rgb=0 max_channel=0
+Equivalent L1 shading=Phong texture=0 path=expanded mean_abs_rgb=0 max_channel=0
+Equivalent L1 shading=Phong texture=0 path=immediate mean_abs_rgb=0 max_channel=0
+Equivalent L1 shading=Phong texture=1 path=expanded mean_abs_rgb=0 max_channel=0
+Equivalent L1 shading=Phong texture=1 path=immediate mean_abs_rgb=0 max_channel=0
+Equivalent L2 shading=Gouraud texture=0 path=expanded mean_abs_rgb=0 max_channel=0
+Equivalent L2 shading=Gouraud texture=0 path=immediate mean_abs_rgb=0 max_channel=0
+Equivalent L2 shading=Gouraud texture=1 path=expanded mean_abs_rgb=0 max_channel=0
+Equivalent L2 shading=Gouraud texture=1 path=immediate mean_abs_rgb=0 max_channel=0
+Equivalent L2 shading=Phong texture=0 path=expanded mean_abs_rgb=0 max_channel=0
+Equivalent L2 shading=Phong texture=0 path=immediate mean_abs_rgb=0 max_channel=0
+Equivalent L2 shading=Phong texture=1 path=expanded mean_abs_rgb=0 max_channel=0
+Equivalent L2 shading=Phong texture=1 path=immediate mean_abs_rgb=0 max_channel=0
+Equivalent L3 shading=Gouraud texture=0 path=expanded mean_abs_rgb=0 max_channel=0
+Equivalent L3 shading=Gouraud texture=0 path=immediate mean_abs_rgb=0 max_channel=0
+Equivalent L3 shading=Gouraud texture=1 path=expanded mean_abs_rgb=0 max_channel=0
+Equivalent L3 shading=Gouraud texture=1 path=immediate mean_abs_rgb=0 max_channel=0
+Equivalent L3 shading=Phong texture=0 path=expanded mean_abs_rgb=0 max_channel=0
+Equivalent L3 shading=Phong texture=0 path=immediate mean_abs_rgb=0 max_channel=0
+Equivalent L3 shading=Phong texture=1 path=expanded mean_abs_rgb=0 max_channel=0
+Equivalent L3 shading=Phong texture=1 path=immediate mean_abs_rgb=0 max_channel=0
+Equivalent L4 shading=Gouraud texture=0 path=expanded mean_abs_rgb=0 max_channel=0
+Equivalent L4 shading=Gouraud texture=0 path=immediate mean_abs_rgb=0 max_channel=0
+Equivalent L4 shading=Gouraud texture=1 path=expanded mean_abs_rgb=0 max_channel=0
+Equivalent L4 shading=Gouraud texture=1 path=immediate mean_abs_rgb=0 max_channel=0
+Equivalent L4 shading=Phong texture=0 path=expanded mean_abs_rgb=0 max_channel=0
+Equivalent L4 shading=Phong texture=0 path=immediate mean_abs_rgb=0 max_channel=0
+Equivalent L4 shading=Phong texture=1 path=expanded mean_abs_rgb=0 max_channel=0
+Equivalent L4 shading=Phong texture=1 path=immediate mean_abs_rgb=0 max_channel=0
+Shading comparison L0 foreground=127272 mean_abs_rgb=7.69647 max_channel=74 pixels_ge12=41462 pct_delta_ge12=32.5775
+Shading comparison L1 foreground=132154 mean_abs_rgb=2.24359 max_channel=77 pixels_ge12=6555 pct_delta_ge12=4.96012
+Shading comparison L2 foreground=133661 mean_abs_rgb=0.876878 max_channel=59 pixels_ge12=3103 pct_delta_ge12=2.32154
+Shading comparison L3 foreground=134019 mean_abs_rgb=0.223722 max_channel=18 pixels_ge12=336 pct_delta_ge12=0.250711
+Shading comparison L4 foreground=134152 mean_abs_rgb=0.0563987 max_channel=13 pixels_ge12=1 pct_delta_ge12=0.000745423
+Self-check passed: geometry, winding, normals, UV seams, lighting, draw paths and texture.
