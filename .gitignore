@@ -1,4 +1,4 @@
-# Only publish the standalone OpenGL project, the demo and reproducible evidence.
+# Publish the project, demo, measurements, screenshots and the unsigned report only.
 /*
 !/.gitignore
 !/README.md
@@ -33,6 +33,7 @@ build/
 __pycache__/
 *.docx
 *.pdf
+!/R-HW2-public.pdf
 *.zip
 *.rar
 *.pdb

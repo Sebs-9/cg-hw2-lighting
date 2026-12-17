@@ -40,13 +40,13 @@ struct Measurement {
     double upperQuartileMs;
 };
 
-// Run with a current context. Rows follow benchmarkLevels, then variants.
-// The scene retains the last measured mesh, so restore the displayed level afterwards.
+// Draw into testViewport in the current back buffer. Rows follow benchmarkLevels,
+// then variants. Restore the displayed mesh and clear the buffer before rendering the UI.
 std::vector<Measurement> measure(Scene& scene);
 
 // Save the timings and sample counts. Throws when the target cannot be written.
 void writeMeasurements(const std::filesystem::path& path, const std::vector<Measurement>& rows);
 
-// Check the mesh and read back pixels from the current OpenGL back buffer.
-// A failed invariant raises an exception and makes the command exit with an error.
+// Requires a back buffer large enough for testViewport. The checks change the
+// active mesh and overwrite the viewport. A failed invariant throws an exception.
 void checkScene(Scene& scene);

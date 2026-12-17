@@ -1,5 +1,6 @@
 #pragma once
 
+// Interpolate positions and normals in eye space. Normalize the normal after interpolation.
 inline constexpr char vertexSource[] = R"GLSL(#version 120
 varying vec3 eyePosition;
 varying vec3 eyeNormal;
@@ -13,6 +14,9 @@ void main() {
 }
 )GLSL";
 
+// Scene::draw provides the eye-space point light (GL_LIGHT0) and front material.
+// The default half vector matches fixed-function Gouraud. The optional reflection
+// vector changes only the specular term. When enabled, surfaceMap uses texture unit 0.
 inline constexpr char fragmentSource[] = R"GLSL(#version 120
 varying vec3 eyePosition;
 varying vec3 eyeNormal;

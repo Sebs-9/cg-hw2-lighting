@@ -4,7 +4,7 @@
 
 ![L2 实拍。左侧 Gouraud 的亮斑有折角，右侧 Phong 的亮斑接近圆形。](materials/gallery/solid-L2.png)
 
-[47 秒演示视频](V-HW2.mp4) · [构建与操作](project/README.md) · [着色器](project/shaders.hpp) · [提出问题或建议](https://github.com/Sebs-9/cg-hw2-shading/issues/new)
+[实验报告（PDF，5 页）](R-HW2-public.pdf) · [47 秒演示视频](V-HW2.mp4) · [构建与操作](project/README.md) · [着色器](project/shaders.hpp) · [提出问题或建议](https://github.com/Sebs-9/cg-hw2-lighting/issues/new)
 
 ## 同一束光下的五档网格
 
@@ -45,4 +45,4 @@ L0 的两个球都有棱角，右侧的面内高光却已经圆滑。到 L4，�
 1. 对照 [L2 实心](materials/gallery/solid-L2.png) 和 [L3 线框](materials/gallery/wire-L3.png)，经纬球极区的三角形较窄。在三角形预算相近时，改用边中点细分并投影回球面，会怎样影响极区的高光和纹理分布？
 2. [L4 默认公式](materials/gallery/solid-L4.png) 和 [L4 反射向量](materials/gallery/reflection-L4.png) 的高光宽度不同。除了固定指数，再补一组匹配亮斑半高宽的结果，是否更容易看清两种公式的差别？
 
-欢迎在 [Issues](https://github.com/Sebs-9/cg-hw2-shading/issues) 留下观察到的档位、光源和画面，或直接指出相关代码位置。
+欢迎在 [Issues](https://github.com/Sebs-9/cg-hw2-lighting/issues) 留下观察到的档位、光源和画面，或直接指出相关代码位置。

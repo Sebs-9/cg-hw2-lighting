@@ -31,12 +31,15 @@ constexpr int reflection = sweep + secondsPerLevel * (maxLevel + 1);
 constexpr int paths = reflection + 4, texture = paths + 6, timing = texture + 6, duration = timing + 5;
 }
 constexpr float rail = 250.0f, gutter = 19.0f;
+constexpr float bodySize = 17.0f;
+constexpr ImVec4 accentColor{0.53f, 0.84f, 0.80f, 1};
 constexpr ImGuiWindowFlags fixedWindow = ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize |
     ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoCollapse;
 bool chinese = false;
 ImFont* displayFont = nullptr;
 const char* tr(const char* zh, const char* en) { return chinese ? zh : en; }
 
+// Call after ImGui::CreateContext. Use English labels if the Chinese font cannot be loaded.
 void configureUi() {
     auto& io = ImGui::GetIO();
     io.IniFilename = nullptr;
@@ -55,11 +58,11 @@ void configureUi() {
         builder.AddRanges(io.Fonts->GetGlyphRangesDefault());
         builder.AddText("渲染逐顶点片元着色漫反射镜面高光半程向量高光指数旋转球体网格经纬细分索引缓冲展开耗时三角形端点棱轮廓贴图框显存纹理校准绘制预热四分位估算粗糙弧插值法线缓存采样着色器极缝微秒毫秒区间轨迹单帧路径经纬纹样接缝·×–°");
         builder.BuildRanges(&ranges);
-        chinese = io.Fonts->AddFontFromFileTTF(chineseFont.u8string().c_str(), 17.0f, nullptr, ranges.Data) != nullptr;
+        chinese = io.Fonts->AddFontFromFileTTF(chineseFont.u8string().c_str(), bodySize, nullptr, ranges.Data) != nullptr;
     }
     if (!chinese) {
         ImFontConfig basic;
-        basic.SizePixels = 17;
+        basic.SizePixels = bodySize;
         io.Fonts->AddFontDefault(&basic);
     }
     const auto display = fontDir / "segoeuib.ttf";
@@ -98,10 +101,12 @@ struct UiState {
 
 void section(const char* name) {
     ImGui::Spacing();
-    ImGui::TextColored(ImVec4(0.53f, 0.84f, 0.80f, 1), "%s", name);
+    ImGui::TextColored(accentColor, "%s", name);
     ImGui::Separator();
 }
 
+// Update the mesh before displaying its counts. The timing button also draws
+// benchmark frames and leaves the last measured mesh active.
 void panel(UiState& ui, Scene& scene, float height) {
     auto& s = ui.settings;
     ImGui::SetNextWindowPos({0, 0});
@@ -162,7 +167,7 @@ void timingTable(const UiState& ui, float width, float height) {
     ImGui::SetNextWindowPos({rail + gutter, 20});
     ImGui::SetNextWindowSize({width - rail - 2 * gutter, height - 109});
     ImGui::Begin("Timing", nullptr, fixedWindow);
-    ImGui::TextColored({0.53f, 0.84f, 0.80f, 1}, "%s", tr("绘制耗时", "Draw times"));
+    ImGui::TextColored(accentColor, "%s", tr("绘制耗时", "Draw times"));
     ImGui::Spacing();
     const auto& low = ui.rows.at(0);
     const auto& high = ui.rows.at(variantCount);
@@ -208,16 +213,21 @@ void frame(GLFWwindow* window, UiState& ui, Scene& scene) {
     glfwGetFramebufferSize(window, &fbw, &fbh);
     if (fbw == 0 || fbh == 0 || size.x <= rail || size.y <= 0) { ImGui::EndFrame(); return; }
     const float sx = fbw / size.x, sy = fbh / size.y;
+    // Clear after measurement so the last test sphere cannot show through the UI.
+    panel(ui, scene, size.y);
     glViewport(0, 0, fbw, fbh);
     glDisable(GL_SCISSOR_TEST);
     glClearColor(0.053f, 0.071f, 0.094f, 1);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-    panel(ui, scene, size.y);
-    // The timing button may have measured a different mesh in this frame.
+    // Restore the displayed mesh after a benchmark.
     scene.setLevel(ui.settings.level);
     auto* ink = ImGui::GetBackgroundDrawList();
-    if (ui.timings) timingTable(ui, size.x, size.y);
-    else {
+    const char* caption = ui.caption;
+    if (ui.timings) {
+        timingTable(ui, size.x, size.y);
+        caption = tr("同一视口测量五种绘制条件，表中给出每次绘制的毫秒数。", "Measured milliseconds per draw under five controlled conditions.");
+    } else {
+        if (!caption) caption = tr("两侧共用同一网格、材质、光源和观察角度。", "Both views share geometry, material, light and camera.");
         const float card = std::floor((size.x - rail - 3 * gutter) / 2);
         const float top = 91, bottom = size.y - 78;
         for (int lane = 0; lane < 2; ++lane) {
@@ -235,7 +245,6 @@ void frame(GLFWwindow* window, UiState& ui, Scene& scene) {
         }
     }
     ink->AddLine({rail, 0}, {rail, size.y}, IM_COL32(55, 73, 85, 255));
-    const char* caption = ui.caption ? ui.caption : tr("两侧共用同一网格、材质、光源和观察角度。", "Both views share geometry, material, light and camera.");
     ink->AddText({rail + gutter, size.y - 52}, IM_COL32(202, 221, 221, 255), caption);
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
@@ -245,6 +254,7 @@ void frame(GLFWwindow* window, UiState& ui, Scene& scene) {
 void demoState(UiState& ui, float t) {
     ui.settings = Settings{};
     auto& s = ui.settings;
+    ui.caption = nullptr;
     ui.timings = false;
     ui.rotate = false;
     if (t < demo::terms) {
@@ -281,7 +291,6 @@ void demoState(UiState& ui, float t) {
     } else {
         s.level = maxLevel;
         ui.timings = true;
-        ui.caption = tr("同一视口测量五种绘制条件，表中给出每次绘制的毫秒数。", "Measured milliseconds per draw under five controlled conditions.");
     }
 }
 
